@@ -73,6 +73,7 @@
               {{ freshrss_container_network }}
           register: freshrss_network_deletion_result
           changed_when: freshrss_container_network in freshrss_network_deletion_result.stdout
+          failed_when: freshrss_network_deletion_result.rc != 0 and 'not found' not in freshrss_network_deletion_result.stderr
 
 - name: Check existence of FreshRSS local data path
   ansible.builtin.stat:
