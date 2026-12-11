@@ -293,6 +293,17 @@ freshrss_environment_variables_tz: UTC
 # Controls the CRON_MIN environment variable
 freshrss_environment_variable_cron_min: "{{ freshrss_cron_min }}"
 
+# Specify a comma-separated list of trusted proxy addresses
+#
+# The default below trusts the loopback and all private (RFC1918) address ranges,
+# which covers reverse proxies (e.g. Traefik) reaching Gotify over a local container network.
+freshrss_environment_variables_trusted_proxy:
+  - 127.0.0.0/8
+  - ::1/128
+  - 10.0.0.0/8
+  - 172.16.0.0/12
+  - 192.168.0.0/16
+
 # Additional environment variables.
 freshrss_environment_variables_additional_variables: ""
 

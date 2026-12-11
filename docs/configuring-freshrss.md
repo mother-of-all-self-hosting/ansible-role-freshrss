@@ -105,6 +105,20 @@ freshrss_database_mysql_socket_enabled: false
 freshrss_database_postgres_socket_enabled: false
 ```
 
+### Configuring trusted reverse proxies (optional)
+
+FreshRSS determines the actual client IP address from `X-Forwarded-For` headers only if the request comes from a trusted reverse proxy (refer to [`TRUSTED_PROXY`](https://freshrss.github.io/FreshRSS/en/admins/09_AccessControl.html#external-authentication)).
+
+Since this role typically runs FreshRSS behind a reverse proxy (e.g. Traefik) on a container network, it trusts the loopback and all private (RFC1918) address ranges by default.
+
+To adjust the list of trusted proxies, add the following configuration to your `vars.yml` file (adapt to your needs):
+
+```yaml
+freshrss_environment_variables_trusted_proxy:
+  - 127.0.0.0/8
+  - ::1/128
+```
+
 ### Extending the configuration
 
 There are some additional things you may wish to configure about the service.
