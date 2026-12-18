@@ -16,8 +16,17 @@
     group: "{{ freshrss_gid }}"
   with_items:
     - "{{ freshrss_base_path }}"
-    - "{{ freshrss_data_path }}"
     - "{{ freshrss_extensions_path }}"
+
+- name: Ensure FreshRSS data path exists
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0770"
+    owner: "{{ freshrss_uid }}"
+    group: "{{ freshrss_gid }}"
+  with_items:
+    - "{{ freshrss_data_path }}"
 
 - name: Ensure FreshRSS support files installed
   ansible.builtin.template:
