@@ -19,7 +19,7 @@ freshrss_data_path: "{{ freshrss_base_path }}/data"
 freshrss_extensions_path: "{{ freshrss_base_path }}/extensions"
 
 # renovate: datasource=docker depName=freshrss/freshrss versioning=semver
-freshrss_version: 1.31.0
+freshrss_version: 1.31.1
 
 freshrss_architecture: amd64
 
